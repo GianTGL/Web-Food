@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>BiteDash</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="left">
+  <div class="logo">BITE <span>DASH</span></div>
+  <h1>FAST<br>FOOD</h1>
+  <div class="tagline">“Food at the speed of a click.”</div>
+  <button class="btn">ORDER NOW!</button>
+</div>
+
+<div class="card">
+  <h2>LOGIN</h2>
+  <input type="text" placeholder="Email">
+  <input type="password" placeholder="Password">
+  <button class="login">Login</button>
+  <button class="signup">SIGN UP</button>
+</div>
+
+<section class="users-panel">
+  <h2>Saved Accounts</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Username</th>
+          <th>Email</th>
+          <th>Password</th>
+        </tr>
+      </thead>
+      <tbody id="usersTableBody">
+        <tr>
+          <td colspan="3">No saved accounts yet.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+
+<div class="INFO-FOOTER">
+  <div class="info-content">
+    <h2>INFO</h2>
+    
+    <div class="info-section">
+      <h3>Established For</h3>
+      <p>Bite Dash was founded to prove that life is better with a burger in hand. We bring premium, juicy burgers to your door at the speed of a click.</p>
+    </div>
+
+    <div class="info-section">
+      <h3>Philosophy</h3>
+      <p>Our heart says "cheese fries" and double patties. We believe in "good food, good mood" as the gold standard.</p>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="signupModal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h2>Create Account</h2>
+
+    <input type="text" id="signupUser" placeholder="Username">
+    <input type="email" id="signupEmail" placeholder="Email">
+    <input type="password" id="signupPass" placeholder="Password">
+
+    <button id="createAccount">Create Account</button>
+    <p id="signupMsg" class="message"></p>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

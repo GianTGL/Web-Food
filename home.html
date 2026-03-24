@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BiteDash</title>
+<link rel="stylesheet" href="style2.css">
+</head>
+<body>
+<nav class="navbar">
+  <div class="brand-block">
+    <div class="logo">BITE <span>DASH</span></div>
+    <p class="brand-tag">Fueling cravings fast</p>
+  </div>
+
+  <ul class="nav-links">
+    <li class="active">MENU</li>
+    <li>ABOUT US</li>
+    <li>SUPPORT</li>
+  </ul>
+
+  <div class="nav-right">
+    <button class="icon-button" type="button" onclick="openProfilePanel()">Profile</button>
+    <div class="settings">
+      <button class="icon-button" type="button" onclick="toggleSettings()">Settings</button>
+      <div id="settingsMenu" class="dropdown">
+        <button type="button" onclick="openProfilePanel()">Personal Details</button>
+        <button type="button" onclick="logout()">Logout</button>
+      </div>
+    </div>
+    <button class="cart-button" type="button" onclick="openCartPanel()">Cart <span id="cartCount">0</span></button>
+  </div>
+</nav>
+
+<main class="container" id="menuSections"></main>
+
+<div id="panelOverlay" class="panel-overlay" onclick="closePanels()"></div>
+
+<aside id="cartPanel" class="side-panel">
+  <div class="panel-header">
+    <div>
+      <p class="panel-tag">BiteDash</p>
+      <h2>Your Cart</h2>
+    </div>
+    <button class="close-panel" type="button" onclick="closePanels()">X</button>
+  </div>
+
+  <div id="cartItems" class="cart-items"></div>
+
+  <div class="cart-summary">
+    <div class="summary-row">
+      <span>Subtotal</span>
+      <strong id="subtotalValue">P 0.00</strong>
+    </div>
+    <div class="summary-row">
+      <span>Delivery Fee</span>
+      <strong id="deliveryValue">P 50.00</strong>
+    </div>
+    <div class="summary-row total-row">
+      <span>Total</span>
+      <strong id="totalValue">P 0.00</strong>
+    </div>
+    <button class="checkout-button" type="button" onclick="proceedToCheckout()">Checkout</button>
+  </div>
+</aside>
+
+<aside id="profilePanel" class="side-panel profile-panel">
+  <div class="panel-header">
+    <div>
+      <p class="panel-tag">BiteDash</p>
+      <h2>Personal Details</h2>
+    </div>
+    <button class="close-panel" type="button" onclick="closePanels()">X</button>
+  </div>
+
+  <div class="profile-form">
+    <label for="fullName">Full Name</label>
+    <input id="fullName" type="text" placeholder="Full Name">
+
+    <label for="emailAddress">Email Address</label>
+    <input id="emailAddress" type="email" placeholder="Email Address">
+
+    <label for="deliveryAddress">Delivery Address</label>
+    <textarea id="deliveryAddress" placeholder="Full Address"></textarea>
+
+    <label for="phoneNumber">Phone Number</label>
+    <input id="phoneNumber" type="tel" placeholder="Phone Number">
+
+    <button class="link-button" type="button" onclick="addAddressLine()">+ Add New Address</button>
+
+    <div class="payment-block">
+      <p>Payment Methods</p>
+      <div class="payment-options">
+        <button class="payment-option" type="button" onclick="selectPayment('GCash')">GCash</button>
+        <button class="payment-option" type="button" onclick="selectPayment('Card')">Card</button>
+        <button class="payment-option" type="button" onclick="selectPayment('Cash')">Cash</button>
+      </div>
+    </div>
+
+    <p id="profileMessage" class="profile-message"></p>
+
+    <div class="profile-actions">
+      <button class="save-button" type="button" onclick="saveProfile()">Save Changes</button>
+      <button class="continue-button" type="button" onclick="continueToReceipt()">Continue</button>
+      <button class="logout-button" type="button" onclick="logout()">Logout</button>
+    </div>
+  </div>
+</aside>
+
+<aside id="receiptPanel" class="side-panel receipt-panel">
+  <div class="panel-header">
+    <div>
+      <p class="panel-tag">BiteDash</p>
+      <h2>Receipt</h2>
+    </div>
+    <button class="close-panel" type="button" onclick="closePanels()">X</button>
+  </div>
+
+  <div class="receipt-shell">
+    <div class="receipt-top">
+      <div>
+        <p class="receipt-label">Order Number</p>
+        <h3 id="receiptOrderNumber">BD-000000</h3>
+      </div>
+      <div class="receipt-meta">
+        <span id="receiptDate">March 24, 2026</span>
+        <span>Confirmed</span>
+      </div>
+    </div>
+
+    <div class="receipt-grid">
+      <div class="receipt-card">
+        <p class="receipt-label">Customer</p>
+        <strong id="receiptName">-</strong>
+        <span id="receiptEmail">-</span>
+      </div>
+
+      <div class="receipt-card">
+        <p class="receipt-label">Delivery</p>
+        <strong>Address</strong>
+        <span id="receiptAddress">-</span>
+        <span id="receiptPhone">-</span>
+      </div>
+
+      <div class="receipt-card">
+        <p class="receipt-label">Payment</p>
+        <strong id="receiptPayment">GCash</strong>
+        <span>Cashless checkout secured</span>
+      </div>
+    </div>
+
+    <div class="receipt-items-wrap">
+      <div class="receipt-items-header">
+        <span>Item</span>
+        <span>Qty</span>
+        <span>Total</span>
+      </div>
+      <div id="receiptItems" class="receipt-items"></div>
+    </div>
+
+    <div class="receipt-totals">
+      <div class="summary-row">
+        <span>Subtotal</span>
+        <strong id="receiptSubtotal">P 0.00</strong>
+      </div>
+      <div class="summary-row">
+        <span>Delivery Fee</span>
+        <strong id="receiptDelivery">P 50.00</strong>
+      </div>
+      <div class="summary-row total-row">
+        <span>Grand Total</span>
+        <strong id="receiptTotal">P 0.00</strong>
+      </div>
+    </div>
+
+    <div class="receipt-actions">
+      <button class="save-button" type="button" onclick="closeReceipt()">Done</button>
+    </div>
+  </div>
+</aside>
+
+<script src="menu-data.js"></script>
+<script src="home.js"></script>
+</body>
+</html>
